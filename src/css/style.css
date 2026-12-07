@@ -1,0 +1,89 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  /* Градиентный фон в стиле 2026 */
+  background: radial-gradient(circle at 50% 0%, #1e1e2f, #0d0d14);
+  color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 600px;
+}
+
+/* Стеклянный контейнер (Glassmorphism) */
+.collapse {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.6);
+  transition: all 0.3s ease;
+}
+
+.collapse:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Кнопка-шапка */
+.collapse__header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.collapse__icon {
+  color: #8888aa;
+  /* Плавный поворот стрелки */
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Поворот стрелки, когда есть класс is-open */
+.collapse.is-open .collapse__icon {
+  transform: rotate(180deg);
+  color: #6b9fff;
+}
+
+/* Обертка контента (управляется через JS) */
+.content {
+  /* maxHeight и overflow задаются через JS в конструкторе */
+}
+
+/* Внутренние отступы (чтобы при maxHeight: 0 их не было видно) */
+.content__inner {
+  padding: 0 24px 24px 24px;
+  color: #a0a0b5;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.content__inner p {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.content__inner p:last-child {
+  margin-bottom: 0;
+}
